@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadtha Portfolio</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI;
+}
+
+body{
+  display:flex;
+  background:linear-gradient(120deg,#0f172a,#1e293b,#0f172a);
+  color:white;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:500px;
+  height:100vh;
+  padding:20px;
+  background:linear-gradient(180deg,#0f172a,#1e3a8a);
+}
+
+.sidebar h2{
+  text-align:center;
+  color:gold;
+  margin-bottom:20px;
+}
+
+.tab-btn{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  cursor:pointer;
+}
+
+.tab-btn:hover,
+.tab-btn.active{
+  background:gold;
+  color:black;
+}
+
+/* CONTENT */
+.content{
+  flex:1; /* ✅ takes remaining space */
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center; /* ✅ centers everything */
+}
+
+.tab-content{
+  display:none;
+  width:100%;
+  max-width:1100px; /* keeps content centered nicely */
+}
+
+.tab-content.active{
+  display:block;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:300px;
+  border-radius:15px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.hero video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(60%);
+}
+
+.hero-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+.hero-text h1{
+  color:gold;
+  font-size:40px;
+}
+
+.badge{
+  background:gold;
+  color:black;
+  padding:5px 12px;
+  border-radius:20px;
+  display:inline-block;
+  margin-top:10px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+/* ✅ FIXED CARD GRID */
+.card-grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;              /* ✅ allows wrapping */
+  justify-content:center;     /* ✅ centers cards */
+  margin-top:20px;
+}
+
+/* CARD DESIGN */
+.modern-card{
+  width:280px;
+  background:white;
+  color:black;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+.modern-card:hover{
+  transform:translateY(-8px);
+}
+
+.card-img{
+  height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  background:#cbd5e1;
+}
+
+.card-body{
+  padding:15px;
+}
+
+.read-btn{
+  margin-top:10px;
+  display:inline-block;
+  padding:8px 12px;
+  background:#4f46e5;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:white;
+  color:black;
+  padding:25px;
+  border-radius:12px;
+  max-width:400px;
+  text-align:center;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:40px;
+  cursor:pointer;
+  color:white;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  body{flex-direction:column;}
+  .sidebar{width:100%; height:auto;}
+}
+
+/* PROFILE CARD */
+.profile-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:20px;
+  padding:20px;
+  border-radius:15px;
+  background:radial-gradient(circle at left,#1e293b,#000);
+  gap:20px;
+}
+
+.profile-left img{
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.profile-center{
+  text-align:center;
+}
+
+.profile-right{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.profile-right img{
+  width:45px;
+  cursor:pointer;
+}
+
+.tab-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>🌸 Nadtha</h2>
+
+  <button class="tab-btn active" onclick="openTab('profile',event)">Profile</button>
+  <button class="tab-btn" onclick="openTab('skills',event)">Skills</button>
+  <button class="tab-btn" onclick="openTab('achievements',event)">Achievements</button>
+  <button class="tab-btn" onclick="openTab('courses',event)">Courses</button>
+  <button class="tab-btn" onclick="openTab('innovations',event)">Innovations</button>
+  <button class="tab-btn" onclick="openTab('education',event)">Education</button>
+  <button class="tab-btn" onclick="openTab('activities',event)">Activities</button>
+  <button class="tab-btn" onclick="openTab('media',event)">Media</button>
+  <button class="tab-btn" onclick="openTab('hobbies',event)">Hobbies</button>
+  <button class="tab-btn" onclick="openTab('qualities',event)">Qualities</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- PROFILE -->
+<div id="profile" class="tab-content active">
+  <div class="hero">
+    <video autoplay muted loop>
+      <source src="video.mp4">
+    </video>
+
+    <div class="hero-text">
+      <h1>Nadtha</h1>
+      <p>Developer | Innovator</p>
+      <div class="badge">Gold Student</div>
+    </div>
+  </div>
+
+    <div class="profile-card">
+
+    <!-- LEFT: IMAGE -->
+    <div class="profile-left">
+      <img src="your-image.jpg" alt="Profile">
+    </div>
+
+    <!-- CENTER: DETAILS -->
+    <div class="profile-center">
+      <h2>Nadtha A.S.F.Z.</h2>
+      <p>asfznadtha@gmail.com</p>
+      <div class="card-grid">
+
+        <div class="modern-card">
+           <div class="card-body">
+            <h3>Languages</h3>
+   
+            <div class="read-btn" onclick="openPopup('Tamil','Sinhala','English',)">Read More</div>
+           </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- RIGHT: SOCIAL ICONS -->
+   <div class="profile-right">
+
+  <a href="https://facebook.com/share/1CzMt2nSXq/" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+  </a>
+
+  <a href="https://instagram.com/nadtha.zuhra?igsh=MTN0N2J6dzU1dm5y" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png">
+  </a>
+
+  <a href="https://youtube.com/@ulfasaja-p1u?si=EQzhQnpW5I44xSXm" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+  </a>
+
+  <a href="https://linkedin.com/in/yourprofile" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733561.png">
+  </a>
+
+</div>
+  </div>
+</div>
+</div>
+
+
+
+<!-- SKILLS -->
+<div id="skills" class="tab-content">
+  <h2>💡 Skills</h2>
+
+  <div class="card-grid">
+
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Coding</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+
+    <div class="modern-card">
+      <div class="card-img">🎤</div>
+      <div class="card-body">
+        <h3>App development</h3>
+        <p>App development</p>
+        <div class="read-btn" onclick="openPopup('Speaking','Good communication skills.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Public speaking</h3>
+        <p>Public speaking</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements" class="tab-content">
+  <h2>🏆 Achievements</h2>
+
+  <div class="card-grid">
+
+    <div class="modern-card">
+      <div class="card-img">🏅</div>
+      <div class="card-body">
+        <h3>Winner</h3>
+        <p>All Island School Robot and Invention Competition</p>
+        <div class="read-btn" onclick="openPopup('Winner','Special Award on Female Category in the ‘All Island School Robot and Invention Competition’, Technology Education Branch, Ministry of Education, Science and Technology, For New Innovation, Innovation: School Carbon Footprint Mobile App and Website, Theme ‘Education’, November 2024.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Third Place, Provincial Level School</h3>
+        <p>Robot and Innovation Competition</p>
+        <div class="read-btn" onclick="openPopup('Development','Third Place, Provincial Level School Robot and Innovation Competition - 2024, Theme: Education (Innovation: School Carbon Footprint Mobile App and Website), Provincial Department of Education, Eastern Province, 2024. ')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Provincial Winner</h3>
+        <p>SLASSCOM Ingenuity Awards</p>
+        <div class="read-btn" onclick="openPopup('Development','Provincial Winner - Eastern Province in the category of Best Innovative Product/Project - School at the SLASSCOM Ingenuity Awards for Schools Carbon Footprint Mobile App, 2024')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Outstanding Achievement</h3>
+        <p>SLASSCOM TechKids Hack the Winter Coding Competition</p>
+        <div class="read-btn" onclick="openPopup('Development','Outstanding Achievement in the category of Best Innovative Mobile App Age 6 to 16 and Awesome TechKid prize, SLASSCOM TechKids Hack the Winter Coding Competition a mobile application at Innovation: SDG Learning App for Children, December 2022.')">Read More</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COURSES -->
+<div id="courses" class="tab-content">
+  <h2>📚 Courses</h2>
+
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">📘</div>
+      <div class="card-body">
+        <h3>SLAASCOM Techkids Coding</h3>
+        <p>Stages 1-5</p>
+        <div class="read-btn" onclick="openPopup('Course','SLAASCOM Techkids Coding - Stages 1-5 Present Worked in JAVA, Python, CSS, HTML, Scratch Worked in Microbit')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Cyber Lowata Piyapath School Website 2024</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','Designed school website using JOOMLA, ')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Kids Leadership Conference</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','Successfully taken part Kids Leadership Conference, Department of Sri Lanka Unites')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Kids curriculum</h3>
+        <p>Kids curriculum on 12 titles using five teaching pedagogies</p>
+        <div class="read-btn" onclick="openPopup('','1. Introduction,2.Environmental concern ,3.Ideas and innovation ,4.Character, values and leadership,5.Non-violence, 6.Healthy Living and Counter addiction,7.Unity in Diversity and reconciliation, 8.SLU Kids club ,9.Self-confidence, Boundaries and Respect, 10. Education and career, 11. Technology and self-learning, 12. Community concern and service,')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INNOVATIONS -->
+<div id="innovations" class="tab-content">
+  <h2>💡 Innovations</h2>
+
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">🚀</div>
+      <div class="card-body">
+        <h3> Mobile App and Website</h3>
+        <p></p>
+        <div class="read-btn" onclick="openPopup('Innovation','Carbon Footprint for schools - Mobile App and Website')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>SDG App for children</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('SDG App for children','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Development</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- EDUCATION -->
+<div id="education" class="tab-content">
+  <h2>🎓 Education</h2>
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Grade 6-11</h3>
+        <p>Jan 2020 - 2026</p>
+        <div class="read-btn" onclick="openPopup('Development','Km/Mahmood Ladies College (National School), Kalmunai, Sri Lanka')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Grade 1-5</h3>
+        <p>2014-2019</p>
+        <div class="read-btn" onclick="openPopup('Development','Km/G.M.M. School, Sainthamaruthu, Sri Lanka')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Development</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div id="activities" class="tab-content">
+  <h2>🎯 Activities</h2>
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Web Developer</h3>
+        <p>School Website Team</p>
+        <div class="read-btn" onclick="openPopup('Development','Km/Mahmud Ladies College (National School), Kalmunai')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>School Prefect</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','KM/Mahmud Ladies College (National School), Kalmunai')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Scout Program</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','KM/Mahmud Ladies College (National School), Kalmunai')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA -->
+<div id="media" class="tab-content">
+  <h2>🎤 Media</h2>
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Singing Team</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','Harmony in Motion: Peace Anthem with Sri Lanka United's Kids Department')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOBBIES -->
+<div id="hobbies" class="tab-content">
+  <h2>🎨 Hobbies</h2>
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Development</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Development</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Development</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITIES -->
+<div id="qualities" class="tab-content">
+  <h2>⭐ Qualities</h2>
+  <div class="card-grid">
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Communication</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Team work</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Leadership</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+    <div class="modern-card">
+      <div class="card-img">💻</div>
+      <div class="card-body">
+        <h3>Volunteering</h3>
+        <p>Coding</p>
+        <div class="read-btn" onclick="openPopup('Development','I build websites and apps.')">Read More</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="close" onclick="closePopup()">×</div>
+  <div class="popup-box" id="popupBox"></div>
+</div>
+
+<script>
+function openTab(id,event){
+  document.querySelectorAll(".tab-content").forEach(e=>e.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(e=>e.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  event.currentTarget.classList.add("active");
+}
+
+function openPopup(title,text){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("popupBox").innerHTML=
+  `<h2>${title}</h2><p>${text}</p>`;
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
